@@ -1,0 +1,34 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+dist/
+
+# Biến môi trường & Khóa mã hóa AES-256-GCM (TUYỆT ĐỐI KHÔNG PUSH)
+.env
+.env.*
+!.env.example
+
+# Cơ sở dữ liệu khách hàng, đơn hàng & cấu hình bí mật (TUYỆT ĐỐI KHÔNG PUSH)
+/data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+
+# File xuất báo cáo doanh thu / khách hàng & chứng chỉ bảo mật
+*.xlsx
+*.xls
+/*.csv
+/exports/
+*.pem
+*.key
+*.p12
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #2E6F40;
+  --color-primary-hover: #235631;
+  --color-fresh: #65A30D;
+  --color-fresh-soft: #ECFCCB;
+  --color-amber: #D97706;
+  --color-amber-soft: #FEF3C7;
+  --color-bg: #FAF8F2;
+  --color-surface: #FFFFFF;
+  --color-muted: #F1F5EE;
+  --color-fg: #18281C;
+  --color-fg-muted: #526657;
+  --color-border: #DCE6D7;
+  --color-danger: #DC2626;
+
+  /* Default (#1 Recommended): Fraunces Soft Artisanal Serif + Plus Jakarta Sans */
+  --font-heading: var(--font-fraunces);
+  --font-body: var(--font-jakarta);
+}
+
+body[data-font-pair="fraunces-jakarta"] {
+  --font-heading: var(--font-fraunces);
+  --font-body: var(--font-jakarta);
+}
+
+body[data-font-pair="lora-jakarta"] {
+  --font-heading: var(--font-lora);
+  --font-body: var(--font-jakarta);
+}
+
+body[data-font-pair="baloo-quicksand"] {
+  --font-heading: var(--font-baloo);
+  --font-body: var(--font-quicksand);
+}
+
+body[data-font-pair="jakarta-clean"] {
+  --font-heading: var(--font-jakarta);
+  --font-body: var(--font-jakarta);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-serif-heading {
+    font-family: var(--font-heading), Georgia, serif;
+    font-variation-settings: "SOFT" 55, "WONK" 0;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Custom subtle grain & scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #B9CCB2;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E6F40;
+}

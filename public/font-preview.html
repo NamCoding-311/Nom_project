@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nốm — Xem thử font chữ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;600&family=Lora:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;600&family=Merriweather:wght@700&family=Nunito:wght@400;600&family=Baloo+2:wght@600;700&family=Quicksand:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FAF8F2; color: #18281C; font-family: system-ui, sans-serif; padding: 32px 20px 60px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .top h1 { font-size: 22px; margin: 0 0 6px; }
+  .top p { margin: 0 0 24px; color: #526657; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1px solid #DCE6D7; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .tag { display: inline-flex; gap: 8px; align-items: center; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 700; color: #2E6F40; }
+  .tag b { background: #18281C; color: #ECFCCB; border-radius: 999px; padding: 3px 10px; }
+  .names { font-family: system-ui, sans-serif; font-size: 12px; color: #526657; margin-top: -4px; }
+  .brand { display: flex; align-items: baseline; gap: 8px; }
+  .brand .logo { font-size: 30px; font-weight: 700; line-height: 1; }
+  .brand .sub { font-size: 12px; color: #526657; }
+  .h { font-size: 26px; font-weight: 700; line-height: 1.22; margin: 4px 0 0; }
+  .h em { color: #2E6F40; }
+  .p { font-size: 14px; line-height: 1.65; color: #526657; margin: 0; }
+  .prod { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #F1F5EE; border-radius: 16px; padding: 12px 14px; }
+  .prod .n { font-size: 17px; font-weight: 700; }
+  .prod .u { font-size: 12px; color: #526657; }
+  .prod .price { font-size: 16px; font-weight: 700; color: #2E6F40; white-space: nowrap; }
+  .btn { align-self: flex-start; background: #2E6F40; color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-size: 13px; font-weight: 600; }
+  .mood { font-family: system-ui, sans-serif; font-size: 12px; color: #18281C; background: #FEF3C7; border-radius: 12px; padding: 8px 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Xem thử 6 cặp font cho Nốm — Cốm Mễ Trì</h1>
+    <p>Mỗi thẻ dùng đúng nội dung thật của web. Tất cả đều hỗ trợ đầy đủ dấu tiếng Việt. Chọn số thẻ bạn thích (A–F) rồi nhắn lại để mình áp dụng.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+  const PAIRS = [
+    { id: 'A', title: 'Đang dùng hiện tại', heading: 'Playfair Display', body: 'Be Vietnam Pro',
+      mood: 'Sang, cổ điển kiểu tạp chí. Tiêu đề nét tương phản mạnh, hơi "đắt tiền".' },
+    { id: 'B', title: 'Ấm áp truyền thống', heading: 'Lora', body: 'Be Vietnam Pro',
+      mood: 'Mềm mại, gần gũi như quà nhà làm. Dễ đọc hơn Playfair, hợp chất "gia truyền 20 năm".' },
+    { id: 'C', title: 'Quà biếu sang trọng', heading: 'Cormorant Garamond', body: 'Montserrat',
+      mood: 'Thanh mảnh, tinh tế, rất hợp set quà biếu. Tiêu đề cần cỡ to mới đẹp.' },
+    { id: 'D', title: 'Mộc mạc, dễ đọc', heading: 'Merriweather', body: 'Nunito',
+      mood: 'Chắc chắn, chân phương, đọc tốt trên điện thoại. Hợp khách lớn tuổi.' },
+    { id: 'E', title: 'Trẻ trung Gen Z', heading: 'Baloo 2', body: 'Quicksand',
+      mood: 'Tròn trịa, vui tươi, đậm chất tiệm ăn vặt. Hợp mochi, sữa chua cốm.' },
+    { id: 'F', title: 'Hiện đại tối giản', heading: 'Plus Jakarta Sans', body: 'Plus Jakarta Sans',
+      mood: 'Gọn gàng, sạch sẽ kiểu thương hiệu mới. Ít chất truyền thống hơn.' },
+  ];
+
+  const grid = document.getElementById('grid');
+  for (const f of PAIRS) {
+    const hf = `'${f.heading}', serif`;
+    const bf = `'${f.body}', sans-serif`;
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="tag"><b>${f.id}</b> ${f.title}</div>
+      <div class="names">Tiêu đề: ${f.heading} • Nội dung: ${f.body}</div>
+      <div class="brand"><span class="logo" style="font-family:${hf}">Nốm</span><span class="sub" style="font-family:${bf}">Cốm Mễ Trì • 20 năm gia truyền</span></div>
+      <h2 class="h" style="font-family:${hf}">Gói trọn hương <em>cốm non Mễ Trì</em> trong diện mạo trẻ trung.</h2>
+      <p class="p" style="font-family:${bf}">Suốt 20 năm đỏ lửa lò cốm gia đình, chúng tôi tỉ mẩn chọn từng bông lúa nếp cái hoa vàng, rang chảo gang và giã tay mỗi sớm tinh mơ.</p>
+      <div class="prod">
+        <div><div class="n" style="font-family:${hf}">Cốm Non Mễ Trì Gói Lá Sen</div><div class="u" style="font-family:${bf}">Gói 500g • Gia truyền 20 năm</div></div>
+        <div class="price" style="font-family:${bf}">135.000đ</div>
+      </div>
+      <button class="btn" style="font-family:${bf}">Thêm vào giỏ cốm</button>
+      <div class="mood">${f.mood}</div>`;
+    grid.appendChild(el);
+  }
+</script>
+</body>
+</html>
